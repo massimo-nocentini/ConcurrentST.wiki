@@ -1,4 +1,4 @@
-# `Contination>>#prependBlock:`
+# `Continuation>>#prependBlock:`
 
 This message returns a new continuation that will evaluate the block given as argument and throw the result to the continuation. The implementation is somewhat tricky:
 ```smalltalk
