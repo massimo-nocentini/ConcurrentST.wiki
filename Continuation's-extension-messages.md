@@ -4,7 +4,12 @@ prependBlock: aBlock
           self value:
               (aBlock value: (self class currentDo: [ :k2 | k1 value: k2 ])) ]
 ```
-stressed by the corresponding test case
+dispatched by `BlockClosure`
+```smalltalk
+<- anObject
+    ^ anObject prependBlock: self
+```
+and stressed by the corresponding test case
 ```smalltalk
 testPrependBlock
     self
