@@ -34,3 +34,25 @@ testPrependBlock
                  (kk value: 3) + (k value: 2) ])
         equals: 4
 ```
+A `Continuation` includes the exception handler context of the point at which it was bound. Thus, if evaluation of `aBlock` raises an exception, control will be passed to the handler that was in effect when `#prependBlock:` was sent:
+```smalltalk
+testPrependBlockRaisingException
+    self
+        assert: ([ 
+             Continuation currentDo: [ :k | 
+                 | kk |
+                 kk := [ :v | Error signal ] <- k.
+                 2 + (kk value: 3) ] ]
+                 on: Error
+                 do: [ 0 ])
+        equals: 0.
+    self
+        assert: ([ 
+             Continuation currentDo: [ :k | 
+                 | kk |
+                 kk := [ :v | Error signal ] <- k.
+                 (k value: 2) + (kk value: 3) ] ]
+                 on: Error
+                 do: [ 0 ])
+        equals: 2
+```
